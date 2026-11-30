@@ -38,7 +38,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: 3.12
+          python-version: 3.14
 
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: wheels_cache
@@ -108,7 +108,7 @@ jobs:
       - name: Install in Edit mode
         shell: bash
         run: |
-          ./scripts/dev-install.sh --extra tests
+          ./scripts/dev-install.sh --extra tests psycopg2-binary
 
       - name: Setup Test DB
         shell: bash
@@ -263,7 +263,7 @@ jobs:
         if: steps.cfg.outputs.publish == 'yes'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
       - name: Install Twine
         if: steps.cfg.outputs.publish == 'yes'
